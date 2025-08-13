@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azul Feito Mar - Moda Praia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-marinho: #0a2a43;
+            --azul-claro: #87ceeb;
+            --azul-escuro: #0d3b66;
+            --areia: #f5f5dc;
+            --branco: #ffffff;
+            --cinza-claro: #f8f9fa;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--azul-marinho);
+            background-color: var(--cinza-claro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--azul-marinho);
+            color: var(--branco);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--azul-escuro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--sombra);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--azul-marinho);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--azul-claro);
+        }
+
+        /* CABEÇALHO */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--branco);
+            box-shadow: 0 2px 15px var(--sombra);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azul-marinho);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--azul-claro);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--azul-claro);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--azul-claro);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* SEÇÃO HERO */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(10, 42, 67, 0.7), rgba(10, 42, 67, 0.7)), 
+                        url("https://cptstatic.s3.amazonaws.com/imagens/enviadas/materias/materia24351/moda-praia-cpt.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* SEÇÃO PRODUTOS */
+        .products {
+            background-color: var(--branco);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--sombra);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--azul-marinho);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin-bottom: 15px;
+        }
+
+        /* SEÇÃO SOBRE */
+        .about {
+            background-color: var(--areia);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--sombra);
+        }
+
+        .about-image:first-child {
+            grid-column: 1 / 3;
+        }
+
+        /* SEÇÃO CONTATO */
+        .contact {
+            background-color: var(--branco);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--azul-claro);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--azul-claro);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: var(--azul-marinho);
+            color: var(--branco);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--branco);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--azul-claro);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .whatsapp-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                margin-top: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--branco);
+                transition: all 0.4s ease;
+                z-index: 999;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                gap: 30px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-water"></i>
+                Azul Feito Mar
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#products">Produtos</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SEÇÃO HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-content fade-in">
+            <h1>Moda Praia que Reflete a Beleza do Oceano</h1>
+            <p>Descubra nossa coleção exclusiva de biquínis, maiôs e acessórios inspirados nas cores e texturas do mar</p>
+            <a href="#products" class="btn">Ver Coleção</a>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PRODUTOS -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Nossos Produtos</h2>
+            <div class="products-grid">
+                <!-- Produto 1 -->
+                <div class="product-card fade-in">
+                    <img src="data:image/jpeg;base64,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" alt="Biquíni Azul Turquesa" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Biquíni Azul Turquesa</h3>
+                        <p class="product-price">R$ 149,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Estou interessado no Biquíni Azul Turquesa" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card fade-in delay-1">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK9yLbfJK4FamNLIaXsunTGOcxs0TlG8ijnA&s" alt="Maiô Floral" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Maiô Floral</h3>
+                        <p class="product-price">R$ 179,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Estou interessado no Maiô Floral" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card fade-in delay-2">
+                    <img src="https://cdn.awsli.com.br/800x800/1049/1049366/produto/183435142/3a9bcc19-2d9e-4a6c-a4dd-7391f1c6f7e8-dat3ts4c23.jpg" alt="Biquíni Verde Marinho" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Biquíni Verde Marinho</h3>
+                        <p class="product-price">R$ 159,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Estou interessado no Biquíni Verde Marinho" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="product-card fade-in delay-3">
+                    <img src="https://vivalavitoria.com/cdn/shop/files/1722830835aa3ef31cd3b089aa02e9217c4f3312ee_thumbnail_405x552_3d5e515c-e337-4d99-a389-689acd8ddaf5.jpg?v=1730748552" alt="Conjunto Praia Estampado" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Conj. Praia Estampado</h3>
+                        <p class="product-price">R$ 199,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Estou interessado no Conjunto Praia Estampado" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Comprar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Azul Feito Mar nasceu da paixão pelo oceano e pela moda praia. Inspirados pelas tonalidades e movimentos do mar, criamos peças que celebram a beleza feminina e a conexão com a natureza.</p>
+                    <p>Nossas coleções são desenvolvidas com tecidos sustentáveis de alta qualidade, que oferecem conforto, durabilidade e proteção UV. Cada peça é pensada para realçar a beleza única de cada mulher, com cortes que valorizam o corpo e estampas inspiradas nos elementos marinhos.</p>
+                    <p>Valorizamos a produção ética e sustentável, trabalhando com artesãs locais e utilizando processos que minimizam o impacto ambiental. Acreditamos que moda e consciência podem caminhar juntas.</p>
+                </div>
+                <div class="about-images">
+                    <img src="https://ramatex.com.br/wp-content/uploads/2024/11/AdobeStock_197857888-scaled.jpeg" alt="Sobre a marca 1" class="about-image">
+                    <img src="https://i.pinimg.com/originals/34/1d/c3/341dc311e853cabf6bf93ed8786365e3.jpg" alt="Sobre a marca 2" class="about-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhsdedxQey0Rx0LeFq5B3Evo6Xok2D99otlA&s" alt="Sobre a marca 3" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CONTATO -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Endereço</h3>
+                            <p>Av. Beira Mar, 1500 - Praia de Iracema, Fortaleza - CE</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contato@azulfaitomar.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>(85) 98217-0871</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5585982170871" class="btn btn-whatsapp" style="margin-top: 20px; justify-content: center;">
+                        <i class="fab fa-whatsapp"></i> Fale Conosco pelo WhatsApp
+                    </a>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-water"></i> Azul Feito Mar
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Desenvolvido por Germano Lucas</p>
+                <div class="whatsapp-footer">
+                    <i class="fab fa-whatsapp"></i> (85) 98217-0871
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Função para rolagem suave
+        function smoothScroll(target) {
+            const element = document.querySelector(target);
+            window.scrollTo({
+                top: element.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+
+        // Menu de navegação com rolagem suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href');
+                smoothScroll(target);
+                
+                // Fechar menu mobile após clicar
+                if (document.getElementById('mainNav').classList.contains('active')) {
+                    document.getElementById('mainNav').classList.remove('active');
+                }
+            });
+        });
+
+        // Menu mobile toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Efeito de animação ao rolar
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Header scroll effect
+        function headerScroll() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+        }
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            this.reset();
+        });
+
+        // Event listeners
+        window.addEventListener('scroll', () => {
+            animateOnScroll();
+            headerScroll();
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            headerScroll();
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
